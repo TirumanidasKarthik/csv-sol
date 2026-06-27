@@ -1,18 +1,58 @@
 # csv-sol
 
-A modular Python terminal CSV viewer for Linux terminals, developed entirely through a vibe-coding approach.
+csv-sol is a lightweight terminal-based CSV viewer for Linux. It lets you open CSV files, navigate them interactively, and inspect values in a compact table view without leaving the terminal.
 
-## Development note
+It was developed entirely through a vibe-coding approach: rapid iteration, hands-on experimentation, and practical refinement until the experience felt right.
 
-This tool was built by iterating quickly, experimenting in the terminal, and focusing on a fun, practical workflow rather than a rigid planning-first process.
+## Features
 
-## Goals
-- Render CSV data in a terminal-friendly table view
-- Show headers when present
-- Support vim-style navigation
-- Keep the architecture modular for future extensions
+- Open CSV files directly from the command line
+- Render tables with fixed-width columns and ellipsis for long values
+- Show headers when available
+- Navigate with vim-style keys such as `j`, `k`, `h`, and `l`
+- Move through larger files with page navigation using Ctrl+f and Ctrl+b
+- Highlight the active cell and show the selected value in a detail pane
+- Support headerless CSV files with `--no-header`
+- Clear and redraw the screen so the output stays tidy while browsing
 
-## Proposed structure
+## Installation
+
+Using `uv`:
+
+```bash
+uv pip install -e .
+```
+
+Or install from a built package:
+
+```bash
+uv build
+pip install dist/csv_sol-0.1.0-py3-none-any.whl
+```
+
+## Usage
+
+Run the tool with a CSV file:
+
+```bash
+csv-sol examples/sample.csv
+```
+
+Optional flag for headerless CSVs:
+
+```bash
+csv-sol --no-header data.csv
+```
+
+## Keyboard controls
+
+- `j` / `k` : move down / up
+- `h` / `l` : move left / right
+- Arrow keys: same as `j`, `k`, `h`, `l`
+- Ctrl+f / Ctrl+b : page forward / backward
+- `q` : quit
+
+## Project structure
 
 ```text
 csv-sol/
@@ -20,42 +60,41 @@ csv-sol/
 ├── README.md
 ├── src/
 │   └── csv_sol/
-│       ├── __init__.py
-│       ├── main.py
 │       ├── app.py
-│       ├── cli.py
-│       ├── config.py
+│       ├── main.py
 │       ├── core/
-│       │   ├── __init__.py
 │       │   ├── csv_reader.py
 │       │   ├── models.py
 │       │   └── parser.py
 │       ├── services/
-│       │   ├── __init__.py
-│       │   ├── navigation.py
-│       │   └── selection.py
+│       │   └── navigation.py
 │       └── ui/
-│           ├── __init__.py
-│           ├── renderer.py
 │           ├── keyboard.py
-│           └── layout.py
+│           ├── renderer.py
+│           └── __init__.py
 ├── tests/
 │   ├── test_parser.py
 │   ├── test_renderer.py
+│   ├── test_keyboard.py
 │   └── test_navigation.py
 └── examples/
     └── sample.csv
 ```
 
-## Suggested responsibilities
-- core: CSV parsing and data models
-- services: navigation and selection behavior
-- ui: screen rendering and keyboard handling
-- app/cli/main: entry points and wiring
+## Development
 
-## Next steps
-1. Create the package skeleton and entrypoint
-2. Implement CSV loading and row/column models
-3. Build a basic renderer with headers and scrolling
-4. Add vim-style movement keys
-5. Extend with filtering, searching, and sorting later
+Run tests:
+
+```bash
+uv run pytest -q
+```
+
+Build the package:
+
+```bash
+uv build
+```
+
+## Notes
+
+The project is intentionally modular so future enhancements such as filtering, searching, sorting, or richer keyboard commands can be added without rewriting the core experience.
