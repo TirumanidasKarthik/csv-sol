@@ -1,0 +1,12 @@
+name,age,city,role,active,score,notes,company,team,plan,extra
+Alice,30,Seattle,Engineer,True,92,Senior,Acme,Core,A,one
+Bob,25,Denver,Designer,False,88,Mid,Acme,UX,B,two
+Carol,35,Chicago,Manager,True,95,Lead,Globex,Ops,C,three
+Diana,28,Boston,Writer,True,90,Senior,Acme,Docs,D,four
+Ethan,40,Austin,Analyst,False,84,Junior,Globex,BI,E,five
+Fiona,33,Portland,Tester,True,91,Mid,Acme,QA,F,six
+George,29,Miami,Support,True,87,Senior,Globex,Support,G,seven
+Hannah,31,Atlanta,DevOps,False,89,Lead,Acme,Infra,H,eight
+Ivan,27,Phoenix,Engineer,True,94,Senior,Globex,Core,I,nine
+Julia,26,San Diego,Designer,True,86,Mid,Acme,UX,J,ten
+Kevin,38,Denver,Manager,False,93,Lead,Acme,Ops,K,eleven
